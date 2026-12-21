@@ -1,0 +1,1435 @@
+/* ============================================================================
+   MAMA'S KITCHEN - MAIN STYLESHEET
+   ============================================================================
+   
+   TABLE OF CONTENTS:
+   1. Reusable Components (Buttons, Modals, Cards, Toasts, Tags)
+   2. CSS Variables & Theme
+   3. Base Styles & Typography  
+   4. Layout Components (Header, Footer, Page Structure)
+   5. Page-Specific Styles (Meal Plan, Search, Favorites, Inspiration, Shopping)
+   6. Animations
+   7. Media Queries & Responsive Design
+   
+   ============================================================================ */
+
+/* ============================================
+   1. REUSABLE COMPONENTS
+   ============================================ */
+
+/* --- Favorite Button --- */
+.favorite-btn {
+  background: var(--gray-100);
+  color: var(--purple-600);
+}
+.favorite-btn.favorite-active {
+  background: var(--purple-600);
+  color: #fff;
+}
+.favorite-btn.favorite-inactive {
+  background: var(--gray-100);
+  color: var(--purple-600);
+}
+.favorite-btn:hover {
+  background: var(--purple-400);
+  color: #fff;
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+  border: 1px solid var(--gray-200);
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.modal-box {
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.12);
+  padding: 2rem;
+  min-width: 340px;
+  max-width: 95vw;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.add-to-plan-modal {
+  width: 400px;
+}
+
+/* Make the View Recipe modal wider */
+.modal-box.recipe-details-modal {
+  max-width: 600px;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #22223b;
+}
+.modal-recipe-info {
+  background: var(--gray-100);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.modal-label {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.modal-select {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--gray-200);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.modal-btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* ============================================
+   UNIFIED BUTTON SYSTEM
+   ============================================================================ */
+
+/* Base button with shared properties */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+/* Size variants */
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 4px;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+/* Color variants */
+.btn-primary {
+  background: var(--orange-500);
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: var(--orange-600);
+}
+
+.btn-secondary {
+  background: var(--purple-500);
+  color: #000;
+}
+
+.btn-secondary:hover {
+  background: var(--purple-700);
+}
+
+.btn-gray {
+  background: var(--gray-500);
+  color: #fff;
+}
+
+.btn-gray:hover {
+  background: var(--gray-700);
+}
+
+.btn-light {
+  background: var(--gray-100);
+  color: var(--gray-800);
+}
+
+.btn-light:hover {
+  background: var(--gray-200);
+  color: var(--gray-900);
+}
+
+.btn-danger {
+  background: #fef2f2;
+  color: #000;
+}
+
+.btn-danger:hover {
+  background: #fee2e2;
+}
+
+/* Disabled state */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--gray-400);
+}
+
+/* ============================================
+   2. CSS VARIABLES & THEME
+   ============================================ */
+
+:root {
+  /* ============================================
+     TYPOGRAPHY & LAYOUT
+     ============================================ */
+  --font-size: 16px;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --radius: 0.625rem;
+
+  /* ============================================
+     COLOR SYSTEM - GRAYS
+     ============================================ */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  /* ============================================
+     COLOR SYSTEM - PRIMARY COLORS
+     ============================================ */
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+  --orange-600: #ea580c;
+
+  --purple-400: #c4b5fd;
+  --purple-500: #9c9df3;
+  --purple-600: #9333ea;
+  --purple-700: #7c3aed;
+  --purple-800: #6b21a8;
+
+  /* ============================================
+     COLOR SYSTEM - SEMANTIC COLORS
+     ============================================ */
+  --success-500: #10b981;
+  --success-600: #059669;
+
+  --error-500: #ef4444;
+  --error-600: #dc2626;
+
+  --info-500: #3b82f6;
+  --info-600: #2563eb;
+
+  /* ============================================
+     COLOR SYSTEM - MEAL TYPE COLORS
+     ============================================ */
+  --breakfast-bg: #fff7ed;
+  --breakfast-bg-hover: #ffedd5;
+  --breakfast-border: #fed7aa;
+  --breakfast-border-hover: #fb923c;
+
+  --lunch-bg: #f0fdf4;
+  --lunch-bg-hover: #dcfce7;
+  --lunch-border: #bbf7d0;
+  --lunch-border-hover: #4ade80;
+
+  --dinner-bg: #eff6ff;
+  --dinner-bg-hover: #dbeafe;
+  --dinner-border: #bfdbfe;
+  --dinner-border-hover: #60a5fa;
+
+  --snack-bg: #faf5ff;
+  --snack-bg-hover: #f3e8ff;
+  --snack-border: #e9d5ff;
+  --snack-border-hover: #c084fc;
+
+  /* ============================================
+     SEMANTIC VARIABLES (using color system)
+     ============================================ */
+  --background: #ffffff;
+  --foreground: #030213;
+  --primary: #030213;
+  --border: rgba(0, 0, 0, 0.1);
+
+  /* Text colors */
+  --text-base: #030213;
+  --text-muted: #4b5563;
+  --text-muted-light: #6b7280;
+  --text-muted-lighter: #9ca3af;
+
+  /* Background colors */
+  --bg-white: #ffffff;
+  --bg-light: #f9fafb;
+  --bg-gray: #f3f4f6;
+
+  /* Border colors */
+  --border-light: #f3f4f6;
+  --border-base: #e5e7eb;
+  --border-dark: #d1d5db;
+
+  /* Shadow overlays */
+  --overlay-light: rgba(0, 0, 0, 0.1);
+  --overlay-medium: rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   3. BASE STYLES & TYPOGRAPHY
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ============================================
+   BASE TYPOGRAPHY
+   ============================================ */
+h1 {
+  font-size: 2rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+p {
+  font-size: 1rem;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}
+
+label {
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+button {
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+input {
+  font-size: 1rem;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* ============================================
+   4. LAYOUT COMPONENTS
+   ============================================ */
+
+/* --- Meal Plan Styling --- */
+.meal-plan-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.meal-plan-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.meal-plan-grid {
+  display: grid;
+  grid-template-columns: auto repeat(7, 1fr);
+  grid-template-rows: auto repeat(4, auto);
+  gap: 1rem;
+  align-items: start;
+}
+
+.meal-type-label {
+  font-weight: 600;
+  color: var(--gray-800);
+  padding: 1rem 0.5rem;
+  text-align: right;
+  align-self: center;
+}
+
+.day-header {
+  text-align: center;
+  font-weight: 600;
+  color: var(--gray-800);
+  padding: 0.75rem 0.5rem;
+  border-bottom: 2px solid var(--gray-200);
+  margin-bottom: 0.5rem;
+}
+
+.meal-slot {
+  min-height: 120px;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 2px dashed var(--gray-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--gray-50);
+}
+
+.meal-slot:hover {
+  border-color: var(--gray-400);
+  background: var(--gray-100);
+}
+
+.meal-slot.breakfast {
+  background: var(--breakfast-bg);
+  border-color: var(--breakfast-border);
+  color: #000000;
+}
+
+.meal-slot.breakfast:hover {
+  border-color: var(--breakfast-border-hover);
+  background: var(--breakfast-bg-hover);
+}
+
+.meal-slot.lunch {
+  background: var(--lunch-bg);
+  border-color: var(--lunch-border);
+  color: #000000;
+}
+
+.meal-slot.lunch:hover {
+  border-color: var(--lunch-border-hover);
+  background: var(--lunch-bg-hover);
+}
+
+.meal-slot.dinner {
+  background: var(--dinner-bg);
+  border-color: var(--dinner-border);
+  color: #000000;
+}
+
+.meal-slot.dinner:hover {
+  border-color: var(--dinner-border-hover);
+  background: var(--dinner-bg-hover);
+}
+
+.meal-slot.snack {
+  background: var(--snack-bg);
+  border-color: var(--snack-border);
+  color: #000000;
+}
+
+.meal-slot.snack:hover {
+  border-color: var(--snack-border-hover);
+  background: var(--snack-bg-hover);
+}
+
+.meal-slot.filled {
+  border-style: solid;
+  border-width: 1px;
+  background: white;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0.75rem;
+}
+
+.meal-image {
+  width: 100%;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.meal-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.meal-actions {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+/* Meal action buttons - now use .btn system */
+.meal-action-btn {
+  /* Specialized sizing only */
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 4px;
+}
+
+.view-btn {
+  /* Uses .btn-light variant colors */
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.view-btn:hover {
+  background: var(--gray-200);
+}
+
+.remove-btn {
+  /* Uses .btn-danger variant colors */
+  background: #fef2f2;
+  color: #000000;
+}
+
+.remove-btn:hover {
+  background: #fee2e2;
+}
+
+.add-meal-text {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   7. MEDIA QUERIES & RESPONSIVE DESIGN
+   ============================================ */
+
+/* --- Meal Plan Responsive --- */
+@media (max-width: 768px) {
+  .meal-plan-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .meal-type-label {
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  .day-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .day-header {
+    grid-column: 1 / -1;
+    margin-bottom: 1rem;
+  }
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+  background: #00000023;
+  border-bottom: 1px solid #00000038;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+}
+.brand-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Base navigation link styles - shared between desktop and mobile */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--gray-700);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+/* Desktop-specific nav button styling */
+.nav-btn {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e6e7eb;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-active {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+.nav-inactive {
+  background: transparent !important;
+  color: var(--gray-700) !important;
+  border: 1px solid transparent;
+  border-color: #000 !important;
+}
+.nav-inactive:hover {
+  background: var(--gray-100) !important;
+}
+.nav-icon {
+  font-size: 0.95rem;
+}
+.nav-label {
+  display: inline-block;
+}
+.mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.mobile-menu-button {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  color: var(--gray-800);
+  transition: all 0.2s ease;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-menu-button:hover {
+  background: var(--gray-200);
+  border-color: var(--gray-400);
+  transform: scale(1.05);
+}
+
+.mobile-menu-button:active {
+  transform: scale(0.95);
+  background: var(--gray-300);
+}
+
+.mobile-menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  min-width: 240px;
+  z-index: 1000;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+
+.mobile-menu-dropdown.open {
+  display: block;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile-specific nav button styling */
+.mobile-nav-btn {
+  /* Base nav-link styles applied */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--gray-800);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid var(--gray-100);
+  cursor: pointer;
+  /* Ensure text doesn't wrap */
+  white-space: nowrap;
+}
+
+.mobile-nav-btn:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-btn:hover {
+  background: var(--gray-50);
+  color: var(--gray-900);
+}
+
+.mobile-nav-btn:active {
+  background: var(--gray-100);
+}
+
+.mobile-nav-btn .nav-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.mobile-nav-btn .nav-label {
+  font-size: 1rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* --- Navigation Responsive --- */
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+  }
+  .nav-label {
+    display: inline; /* Show labels in mobile dropdown */
+  }
+}
+
+/* --- Footer --- */
+.site-footer {
+  background: #00000017;
+  border-top: 1px solid #00000038;
+  margin-top: 4rem;
+}
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.footer-logo {
+  height: 24px;
+  width: auto;
+}
+.footer-title {
+  color: var(--gray-500);
+  font-weight: 500;
+}
+.footer-copy {
+  text-align: right;
+}
+.footer-note {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+.footer-subnote {
+  color: var(--gray-400);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* --- Footer Responsive --- */
+@media (max-width: 640px) {
+  .site-footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-copy {
+    text-align: center;
+  }
+}
+
+/* --- Toast Notifications --- */
+.toast-container {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+.toast {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateX(120%);
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease;
+  opacity: 1;
+}
+.toast-enter {
+  transform: translateX(0%);
+}
+.toast-exit {
+  transform: translateX(120%);
+  opacity: 0;
+}
+.toast-success {
+  background: var(--success-600);
+}
+.toast-error {
+  background: var(--error-600);
+}
+.toast-info {
+  background: var(--info-600);
+}
+
+/* --- Page Structure Utilities --- */
+.page-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 1.25rem;
+}
+.muted {
+  color: var(--text-muted);
+}
+
+/* Grid for meal plan */
+.grid {
+  display: grid !important;
+  grid-template-columns: auto repeat(7, 1fr) !important;
+  gap: 1rem !important;
+  align-items: start;
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Mobile-responsive meal planner: stack vertically by day */
+@media (max-width: 768px) {
+  .meal-plan-container {
+    padding: 1rem;
+  }
+
+  .grid {
+    /* Switch to single column layout */
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+    overflow-x: visible;
+    width: 100%; /* Ensure full width */
+  }
+
+  /* ============================================
+   5. PAGE-SPECIFIC STYLES
+   ============================================ */
+
+  /* --- Search Page --- */
+
+  /* Hide the meal type labels (left column) and top day headers on mobile */
+  .meal-type-label {
+    display: none;
+  }
+
+  /* Create mobile day sections */
+  .mobile-day-section {
+    background: var(--bg-white);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    border: 1px solid var(--gray-200);
+    width: 100%; /* Force all day sections to be same width */
+    box-sizing: border-box; /* Include padding and border in width */
+  }
+
+  .mobile-day-header {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--gray-200);
+  }
+
+  .mobile-meal-group {
+    margin-bottom: 1rem;
+  }
+
+  .mobile-meal-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .mobile-meal-type {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Adjust meal slots for mobile */
+  .meal-slot {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .meal-slot.filled {
+    padding: 0.75rem;
+  }
+
+  .meal-slot.empty {
+    min-height: 60px;
+    padding: 0.75rem;
+  }
+}
+
+
+
+/* ============================================
+   5. PAGE-SPECIFIC STYLES
+   ============================================ */
+
+/* --- Search Page --- */
+.search-header {
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--gray-500);
+  box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.1);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.active-filter-info {
+  background: var(--gray-100);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Clear filter button - uses .btn system */
+.clear-filter-btn {
+  /* Specific sizing for filter context */
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* --- Recipe Cards --- */
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.recipe-card {
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+  border: 1px solid var(--gray-200);
+  max-width: 350px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.recipe-card:hover {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  border-color: var(--gray-300);
+}
+
+.recipe-image-wrap {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background: var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.recipe-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.recipe-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.recipe-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #22223b;
+  margin-bottom: 0.25rem;
+}
+.recipe-meta {
+  font-size: 0.95rem;
+  color: var(--gray-500);
+  margin-bottom: 0.5rem;
+}
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.tag {
+  background: var(--gray-100);
+  color: #000000;
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.recipe-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   6. ANIMATIONS
+   ============================================ */
+
+/* ============================================
+   CSS ANIMATIONS - Simplified
+   ============================================ */
+
+/**
+ * Simple fade in for modals
+ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal fade in */
+.modal-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Image zoom on hover - smooth and subtle */
+.recipe-image-wrapper {
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+
+.recipe-image {
+  transition: transform 0.4s ease;
+}
+
+.recipe-card:hover .recipe-image {
+  transform: scale(1.08);
+}
+
+/* --- Inspiration Page --- */
+
+/* ============================================
+   INSPIRATION VIEW STYLES
+   ============================================ */
+
+.inspiration-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Inspiration cards use the base .recipe-card with .inspiration modifier */
+.recipe-card.inspiration {
+  /* Specific hover effect for inspiration cards */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.recipe-card.inspiration:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.recipe-card.inspiration .recipe-image {
+  height: 200px;
+}
+
+.recipe-info {
+  padding: 1.5rem;
+}
+
+.recipe-info h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.25rem;
+}
+
+.recipe-category {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #ff6b02;
+  color: rgb(0, 0, 0);
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+
+#refresh-inspiration {
+  display: block;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+/* --- Shopping List Page --- */
+
+/* Shopping List Styles */
+.shopping-page-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.shopping-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.shopping-empty {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 2rem;
+}
+
+.aisle-section {
+  margin-bottom: 2rem;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.aisle-header {
+  background: var(--gray-100);
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.aisle-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ingredient-item {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ingredient-item:last-child {
+  border-bottom: none;
+}
+
+.ingredient-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.ingredient-label {
+  cursor: pointer;
+  flex: 1;
+}
+
+.ingredient-label.checked {
+  text-decoration: line-through;
+  color: var(--gray-400);
+}
+
+/* Meal plan week sidebar (M-003.4) */
+.meal-plan-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.week-sidebar {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.week-sidebar-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+}
+
+.week-year-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.week-year {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.year-delete {
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #b91c1c;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.year-delete:hover {
+  background: #fee2e2;
+}
+
+.week-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+.week-item:hover {
+  background: #f3f4f6;
+}
+
+.week-item.active {
+  background: #ecfdf5;
+  border-color: #34d399;
+  font-weight: 700;
+}
+
+.week-row {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.week-row .week-item {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.week-delete {
+  flex: 0 0 auto;
+  width: 32px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #b91c1c;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.week-delete:hover {
+  background: #fee2e2;
+}
+
+.week-add {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.week-input {
+  width: 100%;
+  padding: 0.45rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.week-add-btn {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .meal-plan-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   F1: Base del proyecto
+   ============================================ */
+
+/* Placeholder de las pantallas que se construyen en fases posteriores */
+.page-placeholder {
+  margin-top: 1.5rem;
+  padding: 2rem;
+  border: 2px dashed var(--gray-300);
+  border-radius: 12px;
+  background: var(--gray-50);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.page-placeholder p {
+  margin: 0;
+}
+
+/* Modal de detalle de actividad */
+.modal-box.activity-details-modal {
+  max-width: 720px;
+  width: 100%;
+}
+
+.modal-activity-info div {
+  margin-bottom: 0.5rem;
+}
+
+.modal-activity-info ul,
+.modal-activity-info ol {
+  margin: 0.25rem 0 0.75rem 1.25rem;
+}
+
+.modal-activity-info p {
+  margin: 0.25rem 0;
+}

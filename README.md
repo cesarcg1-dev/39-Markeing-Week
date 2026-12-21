@@ -1,10 +1,10 @@
-# Marketing Week
+# 39-Marketing Week
 
 Planificador semanal de actividades de marketing. Organiza la semana de un negocio o equipo pequeño en días y bloques de trabajo, con un catálogo de actividades reutilizables, favoritas, resumen de recursos y sugerencias.
 
 Nace como una transformación de la app open source **Mama's Kitchen** (planificador de comidas semanal): conserva su estructura y cambia recetas por actividades de marketing.
 
-> **Estado:** Fase F0 — documentación inicial y repositorio. La app todavía no está construida; ver [`Docs/ROADMAP.md`](Docs/ROADMAP.md).
+> **Estado:** Fase F1 — base del proyecto lista. Las 5 pantallas cargan con su navegación en español y un mensaje de "próximamente"; el contenido de cada una se construye en las fases F2 a F6. Ver [`Docs/ROADMAP.md`](Docs/ROADMAP.md).
 
 ## Qué hará
 
@@ -22,11 +22,16 @@ Nace como una transformación de la app open source **Mama's Kitchen** (planific
 
 ## Cómo correrlo
 
-(Aplica a partir de la fase F1, cuando exista el código en `src/`.)
-
 ```bash
 npm install
 npm run start
+```
+
+Otros comandos:
+
+```bash
+npm run build   # genera la versión de producción en dist/
+npm run lint    # revisa el estilo del código
 ```
 
 ## Estructura del repositorio
@@ -38,13 +43,25 @@ Docs/
   ARCHITECTURE.md  Cómo está organizado el código
   ROADMAP.md       Fases y estado del avance
   CHANGELOG.md     Registro de cambios
-  MAPA-APP.md      Mapa de la app (se crea en F1)
+  MAPA-APP.md      Mapa de la app (páginas, scripts y módulos)
+src/
+  index.html       Plan semanal
+  catalogo/        Catálogo
+  favoritas/       Favoritas
+  recursos/        Recursos de la semana
+  ideas/           Ideas
+  js/              Módulos y vistas
+  public/          Header, footer, logo e ícono
+  styles/          styles.css
+vite.config.js
+package.json
 ```
 
 ## Documentación
 
 - [PRD](Docs/PRD.md)
 - [Arquitectura](Docs/ARCHITECTURE.md)
+- [Mapa de la app](Docs/MAPA-APP.md)
 - [Roadmap](Docs/ROADMAP.md)
 - [Changelog](Docs/CHANGELOG.md)
 

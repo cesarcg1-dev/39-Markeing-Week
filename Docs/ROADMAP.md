@@ -7,7 +7,7 @@ Plan de trabajo por fases. Cada fase tiene un ID (F0, F1, …) para seguirla pas
 | ID | Fase | Estado |
 |---|---|---|
 | F0 | Documentación inicial y repositorio | Hecho |
-| F1 | Base del proyecto Marketing Week | Pendiente |
+| F1 | Base del proyecto Marketing Week | Hecho |
 | F2 | Catálogo base de actividades | Pendiente |
 | F3 | Plan semanal con bloques de marketing | Pendiente |
 | F4 | Actividades favoritas | Pendiente |
@@ -32,7 +32,7 @@ Plan de trabajo por fases. Cada fase tiene un ID (F0, F1, …) para seguirla pas
 
 ### F1 — Base del proyecto Marketing Week
 
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Qué:** crear el proyecto nuevo a partir de la estructura de `70-MamasKitchen`, con marca, navegación y textos en español, y sin nada de recetas ni APIs externas.
 - **Cómo (pasos tentativos):**
   1. Copiar la base (`package.json`, `vite.config.js`, `src/`, configuración de ESLint) sin `node_modules`, sin `.git` y sin `src/.env`.
