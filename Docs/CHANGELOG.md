@@ -2,6 +2,15 @@
 
 Registro de cambios del proyecto. La entrada más reciente va arriba.
 
+## 2026-12-21 — F2: catálogo base de actividades
+
+- Se crea `src/js/data/activities.js` con 28 actividades de marketing (7 por bloque: Redes Sociales, Visitas, Llamadas y Seguimiento), cada una con objetivo, duración, materiales, pasos y etiquetas.
+- Se crea `src/js/activityService.js` con `BLOQUES`, `listActivities()`, `filterActivities()` y `searchActivities()`.
+- Se crea `src/js/ActivityCard.mjs` como tarjeta reutilizable (detalle, agregar al plan, favorita y quitar, activables por opciones).
+- Se implementa la página Catálogo (`/catalogo/`): buscador local, chips de filtro por bloque, soporte de `?bloque=`, aviso "Filtrado por" con botón Quitar filtro, contador y cuadrícula de tarjetas.
+- Se agregan estilos del catálogo y de las tarjetas en `src/styles/styles.css`.
+- Se actualiza `Docs/MAPA-APP.md` y el estado del `README.md`.
+
 ## 2026-12-21 — F1: base del proyecto
 
 - Se crea la base del proyecto con Vite, HTML, CSS y JavaScript: `package.json`, `package-lock.json`, `vite.config.js`, `.eslintrc.json`, `src/styles/styles.css`.

@@ -8,7 +8,7 @@ Plan de trabajo por fases. Cada fase tiene un ID (F0, F1, …) para seguirla pas
 |---|---|---|
 | F0 | Documentación inicial y repositorio | Hecho |
 | F1 | Base del proyecto Marketing Week | Hecho |
-| F2 | Catálogo base de actividades | Pendiente |
+| F2 | Catálogo base de actividades | Hecho |
 | F3 | Plan semanal con bloques de marketing | Pendiente |
 | F4 | Actividades favoritas | Pendiente |
 | F5 | Recursos de la semana y resumen | Pendiente |
@@ -45,7 +45,7 @@ Plan de trabajo por fases. Cada fase tiene un ID (F0, F1, …) para seguirla pas
 
 ### F2 — Catálogo base de actividades
 
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Qué:** tener 25 a 30 actividades de marketing (6 a 8 por bloque) y la pantalla de Catálogo para explorarlas.
 - **Cómo (pasos tentativos):**
   1. Crear `src/js/data/activities.js` con actividades de ejemplo repartidas en los 4 bloques, con materiales y pasos.

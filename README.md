@@ -4,7 +4,7 @@ Planificador semanal de actividades de marketing. Organiza la semana de un negoc
 
 Nace como una transformación de la app open source **Mama's Kitchen** (planificador de comidas semanal): conserva su estructura y cambia recetas por actividades de marketing.
 
-> **Estado:** Fase F1 — base del proyecto lista. Las 5 pantallas cargan con su navegación en español y un mensaje de "próximamente"; el contenido de cada una se construye en las fases F2 a F6. Ver [`Docs/ROADMAP.md`](Docs/ROADMAP.md).
+> **Estado:** Fase F2 — el Catálogo de actividades ya funciona (buscador, filtro por bloque y detalle). Las demás pantallas muestran su marcador hasta las fases F3 a F6. Ver [`Docs/ROADMAP.md`](Docs/ROADMAP.md).
 
 ## Qué hará
 
