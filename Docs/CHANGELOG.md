@@ -6,4 +6,4 @@ Registro de cambios del proyecto. La entrada más reciente va arriba.
 
 - Se crean `README.md`, `Docs/PRD.md`, `Docs/ARCHITECTURE.md`, `Docs/ROADMAP.md`, `Docs/CHANGELOG.md` y `.gitignore`.
 - Se definen los conceptos base: actividades de marketing, 4 bloques (Redes Sociales, Visitas, Llamadas, Seguimiento), catálogo local y almacenamiento en `localStorage`.
-- Se crea el repositorio `39-Markeing-Week` y se sube la documentación.
+- Se crea el repositorio `39-MarketingWeek` y se sube la documentación.

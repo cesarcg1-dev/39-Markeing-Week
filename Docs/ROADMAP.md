@@ -26,7 +26,7 @@ Plan de trabajo por fases. Cada fase tiene un ID (F0, F1, …) para seguirla pas
 ### F0 — Documentación inicial y repositorio
 
 - **Estado:** Hecho
-- **Qué:** crear la documentación base y publicarla en el repositorio `39-Markeing-Week`.
+- **Qué:** crear la documentación base y publicarla en el repositorio `39-MarketingWeek`.
 - **Archivos:** `README.md`, `.gitignore`, `Docs/PRD.md`, `Docs/ARCHITECTURE.md`, `Docs/ROADMAP.md`, `Docs/CHANGELOG.md`.
 - **Prueba:** abrir el repositorio en GitHub y confirmar que se ven los 6 archivos y que los enlaces entre documentos funcionan.
 
