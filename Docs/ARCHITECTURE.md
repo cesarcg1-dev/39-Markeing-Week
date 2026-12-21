@@ -1,4 +1,4 @@
-# Arquitectura — Marketing Week
+# Arquitectura — 39-Marketing Week
 
 Documento técnico de referencia. Explica con qué está hecha la app, cómo se organiza y cómo se conectan sus partes.
 
