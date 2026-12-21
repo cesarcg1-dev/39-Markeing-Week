@@ -24,7 +24,7 @@ Documento técnico de referencia. Explica con qué está hecha la app, cómo se 
 ## 3. Estructura de carpetas (propuesta, se crea en F1)
 
 ```text
-71-MarketingWeek/                  (copia local del repo 39-MarketingWeek)
+39-MarketingWeek/                  (carpeta local del repo 39-MarketingWeek)
 ├── Docs/
 │   ├── PRD.md
 │   ├── ARCHITECTURE.md
