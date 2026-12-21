@@ -1,4 +1,4 @@
-# Changelog — Marketing Week
+# Changelog — 39-Marketing Week
 
 Registro de cambios del proyecto. La entrada más reciente va arriba.
 
