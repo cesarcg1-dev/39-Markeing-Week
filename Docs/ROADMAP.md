@@ -6,7 +6,7 @@ Plan de trabajo por fases. Cada fase tiene un ID (F0, F1, …) para seguirla pas
 
 | ID | Fase | Estado |
 |---|---|---|
-| F0 | Documentación inicial y repositorio | En curso |
+| F0 | Documentación inicial y repositorio | Hecho |
 | F1 | Base del proyecto Marketing Week | Pendiente |
 | F2 | Catálogo base de actividades | Pendiente |
 | F3 | Plan semanal con bloques de marketing | Pendiente |
@@ -25,7 +25,7 @@ Plan de trabajo por fases. Cada fase tiene un ID (F0, F1, …) para seguirla pas
 
 ### F0 — Documentación inicial y repositorio
 
-- **Estado:** En curso
+- **Estado:** Hecho
 - **Qué:** crear la documentación base y publicarla en el repositorio `39-Markeing-Week`.
 - **Archivos:** `README.md`, `.gitignore`, `Docs/PRD.md`, `Docs/ARCHITECTURE.md`, `Docs/ROADMAP.md`, `Docs/CHANGELOG.md`.
 - **Prueba:** abrir el repositorio en GitHub y confirmar que se ven los 6 archivos y que los enlaces entre documentos funcionan.
