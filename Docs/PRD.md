@@ -1,4 +1,4 @@
-# PRD — Marketing Week
+# PRD — 39-Marketing Week
 
 - **Versión:** 0.1 (borrador inicial)
 - **Fecha:** 2026-12-21
